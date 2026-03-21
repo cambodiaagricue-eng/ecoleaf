@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const navLinks = [
   { label: "Residences", href: "#residences" },
@@ -14,6 +16,7 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const { t } = useLanguage();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
@@ -107,7 +110,7 @@ export default function Navbar() {
           </span>
         </a>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-6 md:flex">
           {navLinks.map((link) => (
             <a
               key={link.href}
@@ -120,9 +123,10 @@ export default function Navbar() {
                     : "text-primary-foreground/70 hover:text-primary-foreground"
               }`}
             >
-              {link.label}
+              {t(link.label)}
             </a>
           ))}
+          <LanguageSwitcher variant={scrolled ? "light" : "dark"} />
         </div>
 
         <a
@@ -202,6 +206,10 @@ export default function Navbar() {
 
               <div className="mt-12 h-px w-full bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
 
+              <div className="mt-6 flex justify-start">
+                <LanguageSwitcher />
+              </div>
+
               <div className="mt-10 flex flex-1 flex-col justify-center gap-4">
                 {navLinks.map((link, index) => (
                   <motion.a
@@ -219,9 +227,9 @@ export default function Navbar() {
                     transition={{ delay: 0.05 * index, duration: 0.24 }}
                   >
                     <div>
-                      <p className="font-display text-2xl">{link.label}</p>
+                      <p className="font-display text-2xl">{t(link.label)}</p>
                       <p className="mt-1 font-body text-[0.65rem] uppercase tracking-[0.28em] text-primary-foreground/45">
-                        Explore Section
+                        {t("Explore Section")}
                       </p>
                     </div>
                     <span className="text-gold">
@@ -244,7 +252,7 @@ export default function Navbar() {
 
               <div className="mt-8 rounded-[1.5rem] border border-white/10 bg-white/6 p-5 backdrop-blur-sm">
                 <p className="font-body text-[0.65rem] uppercase tracking-[0.3em] text-gold">
-                  Direct Contact
+                  {t("Direct Contact")}
                 </p>
                 <a
                   href="tel:+85523888862"
@@ -253,7 +261,9 @@ export default function Navbar() {
                   (855) 23 888 862
                 </a>
                 <p className="mt-3 font-body text-sm leading-7 text-primary-foreground/62">
-                  Private inquiries, guided walkthroughs, and investor conversations.
+                  {t(
+                    "Private inquiries, guided walkthroughs, and investor conversations.",
+                  )}
                 </p>
               </div>
             </div>

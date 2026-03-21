@@ -4,10 +4,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { masterPlanZones } from "@/data/masterplan";
 
 export default function MasterPlanSection() {
+  const { t } = useLanguage();
   const [activeZone, setActiveZone] = useState<string | null>(null);
 
   return (
@@ -22,14 +24,15 @@ export default function MasterPlanSection() {
         <ScrollReveal>
           <div className="mx-auto max-w-3xl text-center">
             <p className="mb-3 font-body text-sm uppercase tracking-[0.3em] text-gold">
-              The Vision
+              {t("The Vision")}
             </p>
             <h2 className="font-display text-3xl text-foreground md:text-5xl">
-              Master Plan
+              {t("Master Plan")}
             </h2>
             <p className="mx-auto mt-4 max-w-2xl font-body text-muted-foreground">
-              Eco Leaf brings villas, tower living, hospitality, and community
-              amenities into one polished address on Hun Sen Boulevard.
+              {t(
+                "Eco Leaf brings villas, tower living, hospitality, and community amenities into one polished address on Hun Sen Boulevard.",
+              )}
             </p>
           </div>
         </ScrollReveal>
@@ -40,7 +43,7 @@ export default function MasterPlanSection() {
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src="/assets/masterplan.jpg"
-                  alt="Eco Leaf Master Plan"
+                  alt={t("Eco Leaf Master Plan")}
                   fill
                   sizes="(max-width: 1280px) 100vw, 1280px"
                   className="object-cover"
@@ -113,11 +116,11 @@ export default function MasterPlanSection() {
                             {zone.zone}
                           </span>
                           <h3 className="font-display text-base text-foreground">
-                            {zone.label}
+                            {t(zone.label)}
                           </h3>
                         </div>
                         <p className="font-body text-xs leading-6 text-muted-foreground">
-                          {zone.desc}
+                          {t(zone.desc)}
                         </p>
                       </motion.div>
                     );
@@ -133,30 +136,30 @@ export default function MasterPlanSection() {
             <div className="flex items-center justify-between gap-4">
               <div>
                 <p className="font-body text-[0.62rem] uppercase tracking-[0.34em] text-[#8c7753]">
-                  Registered Planning Index
+                  {t("Registered Planning Index")}
                 </p>
                 <h3 className="mt-2 font-display text-2xl text-foreground">
-                  Eco Leaf zone allocation schedule
+                  {t("Eco Leaf zone allocation schedule")}
                 </h3>
               </div>
               <span className="hidden rounded-full border border-[#c9bda8] bg-[#f9f5ed] px-4 py-2 font-body text-[0.58rem] uppercase tracking-[0.3em] text-muted-foreground md:inline-flex">
-                Site Record
+                {t("Site Record")}
               </span>
             </div>
           </div>
 
           <div className="grid gap-0 border-b border-[#d8cfbf] bg-[#f9f5ed] px-5 py-4 md:grid-cols-[0.14fr_0.3fr_1fr_0.18fr] md:px-6">
             <p className="font-body text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground">
-              Zone
+              {t("Zone")}
             </p>
             <p className="font-body text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground">
-              Classification
+              {t("Classification")}
             </p>
             <p className="font-body text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground">
-              Planning Description
+              {t("Planning Description")}
             </p>
             <p className="hidden text-right font-body text-[0.62rem] uppercase tracking-[0.28em] text-muted-foreground md:block">
-              Access
+              {t("Access")}
             </p>
           </div>
 
@@ -174,10 +177,10 @@ export default function MasterPlanSection() {
                       </span>
                       <div className="md:hidden">
                         <p className="font-body text-[0.62rem] uppercase tracking-[0.24em] text-[#8c7753]">
-                          {zone.eyebrow}
+                          {t(zone.eyebrow)}
                         </p>
                         <h3 className="mt-1 font-display text-xl text-foreground transition group-hover:text-[#6e5621]">
-                          {zone.label}
+                          {t(zone.label)}
                         </h3>
                       </div>
                     </div>
@@ -185,17 +188,17 @@ export default function MasterPlanSection() {
                     <div>
                       <div className="hidden md:block">
                         <p className="font-body text-[0.62rem] uppercase tracking-[0.24em] text-[#8c7753]">
-                          {zone.eyebrow}
+                          {t(zone.eyebrow)}
                         </p>
                         <h3 className="mt-2 font-display text-xl text-foreground transition group-hover:text-[#6e5621]">
-                          {zone.label}
+                          {t(zone.label)}
                         </h3>
                       </div>
                     </div>
 
                     <div>
                       <p className="font-body text-sm leading-6 text-muted-foreground">
-                        {zone.desc}
+                        {t(zone.desc)}
                       </p>
                     </div>
 

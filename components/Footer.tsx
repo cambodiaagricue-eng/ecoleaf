@@ -1,4 +1,10 @@
+"use client";
+
+import { useLanguage } from "@/components/LanguageProvider";
+
 export default function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(180deg,hsl(var(--eco-green))_0%,hsl(var(--eco-dark))_100%)] py-20 text-primary-foreground">
       <div className="absolute left-1/2 top-0 h-px w-[72%] -translate-x-1/2 bg-gradient-to-r from-transparent via-gold/55 to-transparent" />
@@ -12,19 +18,19 @@ export default function Footer() {
           </p>
 
           <p className="mt-6 max-w-3xl font-display text-2xl italic text-primary-foreground/88 md:text-4xl">
-            Voices of Brighter
+            {t("Voices of Brighter")}
           </p>
 
           <p className="mt-6 max-w-2xl font-body text-sm leading-7 text-primary-foreground/62 md:text-base">
-            A refined address shaped for modern Phnom Penh living, where
-            architectural presence, lifestyle amenities, and long-term
-            investment confidence come together.
+            {t(
+              "A refined address shaped for modern Phnom Penh living, where architectural presence, lifestyle amenities, and long-term investment confidence come together.",
+            )}
           </p>
 
           <div className="mt-10 h-px w-24 bg-gold/45" />
 
           <p className="mt-10 font-body text-xs uppercase tracking-[0.3em] text-gold/90">
-            Phnom Penh, Cambodia
+            {t("Phnom Penh, Cambodia")}
           </p>
 
           <p className="mt-4 max-w-3xl font-body text-xs leading-7 text-primary-foreground/55 md:text-sm">

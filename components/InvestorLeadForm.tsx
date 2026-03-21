@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const investorOptions = [
   "Condominium Investment",
@@ -10,6 +11,7 @@ const investorOptions = [
 ];
 
 export default function InvestorLeadForm() {
+  const { t } = useLanguage();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -82,20 +84,21 @@ export default function InvestorLeadForm() {
     >
       <div className="max-w-2xl">
         <p className="font-body text-xs uppercase tracking-[0.28em] text-gold">
-          Private Investor Desk
+          {t("Private Investor Desk")}
         </p>
         <h2 className="mt-4 font-display text-3xl text-foreground md:text-4xl">
-          Request a tailored investor callback
+          {t("Request a tailored investor callback")}
         </h2>
         <p className="mt-4 font-body text-sm leading-7 text-muted-foreground">
-          Share your preferred asset type, budget range, and contact details.
-          Our team will prepare the right conversation before reaching out.
+          {t(
+            "Share your preferred asset type, budget range, and contact details. Our team will prepare the right conversation before reaching out.",
+          )}
         </p>
       </div>
 
       {submitted ? (
         <div className="mt-8 rounded-[1.5rem] border border-emerald-200 bg-emerald-50 px-5 py-4 font-body text-sm text-emerald-700">
-          Your investor request has been received. Our team will contact you shortly.
+          {t("Your investor request has been received. Our team will contact you shortly.")}
         </div>
       ) : null}
 
@@ -103,20 +106,20 @@ export default function InvestorLeadForm() {
         <input
           value={form.name}
           onChange={updateField("name")}
-          placeholder="Full name"
+          placeholder={t("Full name")}
           className="rounded-[1.2rem] border border-border bg-white px-4 py-4 font-body text-sm text-foreground outline-none transition focus:border-gold"
         />
         <input
           value={form.email}
           onChange={updateField("email")}
-          placeholder="Email address"
+          placeholder={t("Email address")}
           type="email"
           className="rounded-[1.2rem] border border-border bg-white px-4 py-4 font-body text-sm text-foreground outline-none transition focus:border-gold"
         />
         <input
           value={form.phone}
           onChange={updateField("phone")}
-          placeholder="Phone number"
+          placeholder={t("Phone number")}
           className="rounded-[1.2rem] border border-border bg-white px-4 py-4 font-body text-sm text-foreground outline-none transition focus:border-gold"
         />
         <select
@@ -126,27 +129,27 @@ export default function InvestorLeadForm() {
         >
           {investorOptions.map((option) => (
             <option key={option} value={option}>
-              {option}
+              {t(option)}
             </option>
           ))}
         </select>
         <input
           value={form.budget}
           onChange={updateField("budget")}
-          placeholder="Indicative budget"
+          placeholder={t("Indicative budget")}
           className="rounded-[1.2rem] border border-border bg-white px-4 py-4 font-body text-sm text-foreground outline-none transition focus:border-gold lg:col-span-2"
         />
         <textarea
           value={form.message}
           onChange={updateField("message")}
-          placeholder="Tell us what you're looking for"
+          placeholder={t("Tell us what you're looking for")}
           rows={5}
           className="rounded-[1.2rem] border border-border bg-white px-4 py-4 font-body text-sm text-foreground outline-none transition focus:border-gold lg:col-span-2"
         />
 
         {error ? (
           <p className="rounded-[1.2rem] border border-red-200 bg-red-50 px-4 py-3 font-body text-sm text-red-600 lg:col-span-2">
-            {error}
+            {t(error)}
           </p>
         ) : null}
 
@@ -156,7 +159,7 @@ export default function InvestorLeadForm() {
             disabled={loading}
             className="inline-flex w-full items-center justify-center rounded-full bg-[linear-gradient(135deg,#f2b23b_0%,#e28300_100%)] px-6 py-4 font-body text-xs uppercase tracking-[0.24em] text-accent-foreground transition hover:scale-[1.01] disabled:cursor-not-allowed disabled:opacity-70"
           >
-            {loading ? "Saving Request..." : "Submit Investor Request"}
+            {loading ? t("Saving Request...") : t("Submit Investor Request")}
           </button>
         </div>
       </form>

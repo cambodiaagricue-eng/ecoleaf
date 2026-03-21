@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 function WhatsAppIcon({ className = "" }: { className?: string }) {
   return (
@@ -39,6 +40,7 @@ const contactLinks = [
 ];
 
 export default function SideContactPopover() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
 
   return (
@@ -61,7 +63,7 @@ export default function SideContactPopover() {
           className="hidden w-72 rounded-[1.4rem] border border-white/60 bg-white/92 p-3 shadow-[0_26px_70px_-46px_rgba(18,42,32,0.38)] backdrop-blur-md md:block"
         >
           <p className="px-2 pb-2 font-body text-[0.65rem] uppercase tracking-[0.28em] text-gold">
-            Direct Contact
+            {t("Direct Contact")}
           </p>
           <div className="space-y-2">
             {contactLinks.map((item) => (
@@ -88,8 +90,8 @@ export default function SideContactPopover() {
           type="button"
           onClick={() => setOpen((value) => !value)}
           className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/30 bg-[linear-gradient(180deg,hsl(var(--background))_0%,#f4ede0_100%)] text-eco-green shadow-[0_20px_45px_-28px_rgba(18,42,32,0.45)] transition hover:scale-[1.03]"
-          aria-label="Open contact popover"
-        >
+            aria-label={t("Open contact popover")}
+          >
           <svg
             viewBox="0 0 24 24"
             fill="none"

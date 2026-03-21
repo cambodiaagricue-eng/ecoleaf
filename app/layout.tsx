@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import BackNavigationFix from "@/components/BackNavigationFix";
 import CustomCursor from "@/components/CustomCursor";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,11 +16,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth antialiased">
+    <html
+      lang="en"
+      className="h-full scroll-smooth antialiased"
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
-        <BackNavigationFix />
-        <CustomCursor />
-        {children}
+        <LanguageProvider>
+          <BackNavigationFix />
+          <CustomCursor />
+          {children}
+        </LanguageProvider>
       </body>
     </html>
   );
