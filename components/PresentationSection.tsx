@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 
 type IconProps = {
@@ -191,6 +192,8 @@ const dubaiComparison = [
 ];
 
 export default function PresentationSection() {
+  const { t } = useLanguage();
+
   return (
     <section
       id="investor-update"
@@ -203,15 +206,15 @@ export default function PresentationSection() {
         <ScrollReveal>
           <div className="mx-auto max-w-5xl text-center">
             <p className="mb-4 inline-flex rounded-full border border-gold/20 bg-gold/10 px-4 py-1.5 font-body text-[0.62rem] uppercase tracking-[0.32em] text-[#e78200]">
-              2026 Investor Update
+              {t("2026 Investor Update")}
             </p>
             <h2 className="font-display text-4xl leading-tight text-foreground md:text-6xl">
-              The Ultimate Destination for Foreign Capital
+              {t("The Ultimate Destination for Foreign Capital")}
             </h2>
             <p className="mx-auto mt-6 max-w-3xl font-body text-sm leading-8 text-muted-foreground md:text-base">
-              Cambodia is rapidly becoming the standout market in Asia, offering
-              fundamentals and tax advantages that highly developed markets can
-              no longer provide.
+              {t(
+                "Cambodia is rapidly becoming the standout market in Asia, offering fundamentals and tax advantages that highly developed markets can no longer provide.",
+              )}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -219,7 +222,7 @@ export default function PresentationSection() {
                 href="/investor-update"
                 className="rounded-full border border-gold/20 bg-gold/10 px-6 py-3 font-body text-xs uppercase tracking-[0.24em] text-[#bd6d00] transition hover:border-gold hover:bg-gold hover:text-accent-foreground"
               >
-                View Full Update
+                {t("View Full Update")}
               </Link>
               <a
                 href="/api/investor-pdf?view=1"
@@ -227,13 +230,13 @@ export default function PresentationSection() {
                 rel="noopener noreferrer"
                 className="rounded-full border border-eco-green/20 bg-background/90 px-6 py-3 font-body text-xs uppercase tracking-[0.24em] text-foreground transition hover:border-gold hover:text-gold"
               >
-                Preview Prospectus
+                {t("Preview Prospectus")}
               </a>
               <a
                 href="/api/investor-pdf"
                 className="rounded-full bg-gold px-6 py-3 font-body text-xs uppercase tracking-[0.24em] text-accent-foreground transition hover:scale-[1.02]"
               >
-                Download Prospectus
+                {t("Download Prospectus")}
               </a>
             </div>
           </div>
@@ -253,12 +256,12 @@ export default function PresentationSection() {
                   </div>
                   <div className="pt-1">
                     <h3 className="font-body text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
-                      {item.title}
+                      {t(item.title)}
                     </h3>
                   </div>
                 </div>
                 <p className="mt-5 font-body text-sm leading-7 text-muted-foreground">
-                  {item.description}
+                  {t(item.description)}
                 </p>
               </div>
             </ScrollReveal>
@@ -270,7 +273,7 @@ export default function PresentationSection() {
             <div className="relative h-full p-8 md:p-10">
               <div className="absolute right-0 top-0 h-32 w-32 rounded-full bg-gold/10 blur-3xl" />
               <h3 className="relative font-display text-3xl text-foreground">
-                Unbeatable Tax Environment
+                {t("Unbeatable Tax Environment")}
               </h3>
               <div className="relative mt-8 space-y-7">
                 {taxItems.map((item) => (
@@ -282,10 +285,10 @@ export default function PresentationSection() {
                     </div>
                     <div>
                       <h4 className="font-body text-sm font-semibold text-foreground">
-                        {item.title}
+                        {t(item.title)}
                       </h4>
                       <p className="mt-2 font-body text-sm leading-7 text-muted-foreground">
-                        {item.description}
+                        {t(item.description)}
                       </p>
                     </div>
                   </div>
@@ -299,12 +302,12 @@ export default function PresentationSection() {
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,205,120,0.18),transparent_30%)]" />
               <div className="relative">
                 <h3 className="font-display text-3xl text-gold">
-                  Cambodia vs. Dubai
+                  {t("Cambodia vs. Dubai")}
                 </h3>
                 <p className="mt-5 font-body text-sm leading-7 text-primary-foreground/76">
-                  While Dubai is a mature market with peak entry prices, Phnom
-                  Penh is the "Market Hiding in Plain Sight" for 2026. Here is
-                  why savvy money is moving here:
+                  {t(
+                    "While Dubai is a mature market with peak entry prices, Phnom Penh is the \"Market Hiding in Plain Sight\" for 2026. Here is why savvy money is moving here:",
+                  )}
                 </p>
 
                 <div className="mt-8 space-y-6">
@@ -318,10 +321,10 @@ export default function PresentationSection() {
                       }
                     >
                       <h4 className="font-body text-sm font-semibold text-primary-foreground">
-                        {item.title}
+                        {t(item.title)}
                       </h4>
                       <p className="mt-3 font-body text-sm leading-7 text-primary-foreground/72">
-                        {item.description}
+                        {t(item.description)}
                       </p>
                     </div>
                   ))}

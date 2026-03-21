@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const SESSION_KEY = "eco-top-investor-banner-closed";
 
@@ -9,6 +10,7 @@ function setBannerOffset(value: string) {
 }
 
 export default function TopInvestorBanner() {
+  const { t } = useLanguage();
   const bannerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
@@ -64,10 +66,10 @@ export default function TopInvestorBanner() {
       <div className="container flex items-center gap-3 px-4 py-2.5 sm:px-6 md:justify-between">
         <div className="min-w-0 flex-1">
           <p className="font-body text-[0.56rem] uppercase tracking-[0.28em] text-gold">
-            Investor Concierge
+            {t("Investor Concierge")}
           </p>
           <h2 className="mt-0.5 truncate font-display text-sm text-primary-foreground sm:text-base md:text-lg">
-            We Open Your Bank Account
+            {t("We Open Your Bank Account")}
           </h2>
         </div>
 
@@ -76,7 +78,7 @@ export default function TopInvestorBanner() {
             href="/investor-update#investor-form"
             className="inline-flex items-center justify-center rounded-full bg-white px-3.5 py-2 font-body text-[0.58rem] uppercase tracking-[0.2em] text-[#bd6d00] transition hover:scale-[1.02] sm:px-4"
           >
-            Start Now
+            {t("Start Now")}
           </a>
           <button
             type="button"

@@ -1,5 +1,8 @@
+"use client";
+
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const particles = Array.from({ length: 10 }, (_, index) => ({
   id: `particle-${index}`,
@@ -59,14 +62,15 @@ function LeafParticle({
 }
 
 export default function HeroSection() {
-  const headline = "Voices of Brighter";
+  const { t } = useLanguage();
+  const headline = t("Voices of Brighter");
 
   return (
     <section className="relative h-screen overflow-hidden">
       <div className="absolute inset-0">
         <Image
           src="/assets/hero-bg.jpg"
-          alt="Eco Leaf master planned community aerial view"
+          alt={t("Eco Leaf master planned community aerial view")}
           fill
           priority
           sizes="100vw"
@@ -119,8 +123,9 @@ export default function HeroSection() {
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 1.8 }}
         >
-          A premier master-planned community in Phnom Penh featuring luxury
-          villas, towers, and world-class amenities.
+          {t(
+            "A premier master-planned community in Phnom Penh featuring luxury villas, towers, and world-class amenities.",
+          )}
         </motion.p>
 
         <motion.div
@@ -137,7 +142,7 @@ export default function HeroSection() {
             }
             className="card-lift rounded-sm bg-gold px-8 py-3 font-body text-sm font-semibold uppercase tracking-wider text-accent-foreground transition-all duration-300 hover:animate-glow-pulse"
           >
-            Explore Residences
+            {t("Explore Residences")}
           </button>
           <button
             onClick={() =>
@@ -147,7 +152,7 @@ export default function HeroSection() {
             }
             className="rounded-sm border border-primary-foreground/30 px-8 py-3 font-body text-sm uppercase tracking-wider text-primary-foreground transition-all duration-300 hover:border-gold hover:text-gold"
           >
-            Schedule a Visit
+            {t("Schedule a Visit")}
           </button>
         </motion.div>
       </div>

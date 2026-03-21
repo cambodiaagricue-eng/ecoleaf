@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import type { FocusEvent, FormEvent } from "react";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 
 type InputFieldProps = {
@@ -77,6 +78,7 @@ const initialForm = {
 };
 
 export default function ContactSection() {
+  const { t } = useLanguage();
   const [focused, setFocused] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -131,13 +133,13 @@ export default function ContactSection() {
       <div className="container mx-auto max-w-2xl px-6">
         <ScrollReveal>
           <p className="mb-3 text-center font-body text-sm uppercase tracking-[0.3em] text-gold">
-            Get in Touch
+            {t("Get in Touch")}
           </p>
           <h2 className="mb-4 text-center font-display text-3xl text-foreground md:text-5xl">
-            Private Inquiry
+            {t("Private Inquiry")}
           </h2>
           <p className="mb-16 text-center font-body text-muted-foreground">
-            Contact us to learn more about Eco Leaf or schedule a site visit.
+            {t("Contact us to learn more about Eco Leaf or schedule a site visit.")}
           </p>
         </ScrollReveal>
 
@@ -153,18 +155,19 @@ export default function ContactSection() {
                 <span className="text-2xl text-eco-green">✓</span>
               </div>
               <h3 className="mb-2 font-display text-2xl text-foreground">
-                Thank You
+                {t("Thank You")}
               </h3>
               <p className="font-body text-muted-foreground">
-                Your enquiry has been saved. Our team will contact you within 24
-                hours.
+                {t(
+                  "Your enquiry has been saved. Our team will contact you within 24 hours.",
+                )}
               </p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-8">
               <InputField
                 id="name"
-                label="Full Name"
+                label={t("Full Name")}
                 focused={focused}
                 setFocused={setFocused}
                 value={form.name}
@@ -172,7 +175,7 @@ export default function ContactSection() {
               />
               <InputField
                 id="email"
-                label="Email Address"
+                label={t("Email Address")}
                 type="email"
                 focused={focused}
                 setFocused={setFocused}
@@ -181,7 +184,7 @@ export default function ContactSection() {
               />
               <InputField
                 id="phone"
-                label="Phone Number"
+                label={t("Phone Number")}
                 type="tel"
                 focused={focused}
                 setFocused={setFocused}
@@ -190,7 +193,7 @@ export default function ContactSection() {
               />
               <InputField
                 id="message"
-                label="Your Message"
+                label={t("Your Message")}
                 textarea
                 focused={focused}
                 setFocused={setFocused}
@@ -200,7 +203,7 @@ export default function ContactSection() {
 
               {error ? (
                 <p className="rounded-[1.2rem] border border-red-200 bg-red-50 px-4 py-3 font-body text-sm text-red-600">
-                  {error}
+                  {t(error)}
                 </p>
               ) : null}
 
@@ -230,10 +233,10 @@ export default function ContactSection() {
                         ease: "linear",
                       }}
                     />
-                    Sending...
+                    {t("Sending...")}
                   </motion.div>
                 ) : (
-                  "Send Inquiry"
+                  t("Send Inquiry")
                 )}
               </motion.button>
             </form>
@@ -244,7 +247,7 @@ export default function ContactSection() {
           <div className="mt-16 grid gap-8 text-center md:grid-cols-3">
             <div>
               <p className="mb-2 font-body text-xs uppercase tracking-[0.2em] text-gold">
-                Phone
+                {t("Phone")}
               </p>
               <a
                 href="tel:+85523888862"
@@ -255,7 +258,7 @@ export default function ContactSection() {
             </div>
             <div>
               <p className="mb-2 font-body text-xs uppercase tracking-[0.2em] text-gold">
-                Email
+                {t("Email")}
               </p>
               <a
                 href="mailto:info@bygcam.com"
@@ -266,7 +269,7 @@ export default function ContactSection() {
             </div>
             <div>
               <p className="mb-2 font-body text-xs uppercase tracking-[0.2em] text-gold">
-                Website
+                {t("Website")}
               </p>
               <a
                 href="https://www.bygcam.com"

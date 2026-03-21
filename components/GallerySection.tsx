@@ -1,6 +1,9 @@
+"use client";
+
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 
 const images = [
@@ -19,6 +22,7 @@ const images = [
 ];
 
 export default function GallerySection() {
+  const { t } = useLanguage();
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   return (
@@ -26,10 +30,10 @@ export default function GallerySection() {
       <div className="container mx-auto px-6">
         <ScrollReveal>
           <p className="mb-3 text-center font-body text-sm uppercase tracking-[0.3em] text-gold">
-            Visual Journey
+            {t("Visual Journey")}
           </p>
           <h2 className="mb-16 text-center font-display text-3xl text-foreground md:text-5xl">
-            Gallery
+            {t("Gallery")}
           </h2>
         </ScrollReveal>
 
@@ -44,7 +48,7 @@ export default function GallerySection() {
               >
                 <Image
                   src={image.src}
-                  alt={image.alt}
+                  alt={t(image.alt)}
                   fill
                   sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                   className="ken-burns object-cover"
@@ -55,7 +59,7 @@ export default function GallerySection() {
                   transition={{ duration: 0.3 }}
                 >
                   <span className="font-body text-xs text-primary-foreground/0 transition-colors group-hover:text-primary-foreground/80">
-                    {image.alt}
+                    {t(image.alt)}
                   </span>
                 </motion.div>
               </motion.div>
@@ -83,7 +87,7 @@ export default function GallerySection() {
             >
               <Image
                 src={images[lightbox].src}
-                alt={images[lightbox].alt}
+                alt={t(images[lightbox].alt)}
                 fill
                 sizes="100vw"
                 className="rounded-lg object-contain"
@@ -92,12 +96,12 @@ export default function GallerySection() {
 
             <div className="absolute right-6 top-6 flex items-center gap-4">
               <span className="font-body text-sm text-primary-foreground/60">
-                {images[lightbox].alt}
+                {t(images[lightbox].alt)}
               </span>
               <button
                 className="font-body text-sm tracking-wider text-primary-foreground"
                 onClick={() => setLightbox(null)}
-                aria-label="Close gallery"
+                aria-label={t("Close gallery")}
               >
                 ×
               </button>
@@ -110,7 +114,7 @@ export default function GallerySection() {
                   event.stopPropagation();
                   setLightbox(lightbox - 1);
                 }}
-                aria-label="Previous image"
+                aria-label={t("Previous image")}
               >
                 ‹
               </button>
@@ -123,7 +127,7 @@ export default function GallerySection() {
                   event.stopPropagation();
                   setLightbox(lightbox + 1);
                 }}
-                aria-label="Next image"
+                aria-label={t("Next image")}
               >
                 ›
               </button>

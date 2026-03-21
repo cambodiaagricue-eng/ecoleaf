@@ -4,10 +4,12 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollReveal from "@/components/ScrollReveal";
 import { amenities } from "@/data/amenities";
 
 export default function AmenitiesSection() {
+  const { t } = useLanguage();
   const reference = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: reference,
@@ -27,14 +29,15 @@ export default function AmenitiesSection() {
       <div className="container relative mx-auto px-6">
         <ScrollReveal>
           <p className="mb-3 text-center font-body text-sm uppercase tracking-[0.3em] text-gold">
-            The Experience
+            {t("The Experience")}
           </p>
           <h2 className="mb-4 text-center font-display text-3xl text-foreground md:text-5xl">
-            World-Class Amenities
+            {t("World-Class Amenities")}
           </h2>
           <p className="mx-auto mb-16 max-w-2xl text-center font-body text-muted-foreground">
-            Every detail of Eco Leaf is designed to elevate your lifestyle with
-            unmatched facilities and services.
+            {t(
+              "Every detail of Eco Leaf is designed to elevate your lifestyle with unmatched facilities and services.",
+            )}
           </p>
         </ScrollReveal>
 
@@ -48,7 +51,7 @@ export default function AmenitiesSection() {
                 >
                   <Image
                     src={amenity.img}
-                    alt={amenity.title}
+                    alt={t(amenity.title)}
                     fill
                     sizes="(max-width: 1024px) 50vw, 33vw"
                     className="ken-burns object-cover"
@@ -56,10 +59,10 @@ export default function AmenitiesSection() {
                   <div className="absolute inset-0 bg-gradient-to-t from-eco-dark/80 via-eco-dark/20 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-5">
                     <h3 className="mb-1 font-display text-lg text-primary-foreground">
-                      {amenity.title}
+                      {t(amenity.title)}
                     </h3>
                     <p className="font-body text-xs leading-relaxed text-primary-foreground/70">
-                      {amenity.desc}
+                      {t(amenity.desc)}
                     </p>
                   </div>
                   <div className="absolute right-3 top-3 h-2 w-2 rounded-full bg-gold opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
