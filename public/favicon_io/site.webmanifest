@@ -1,0 +1,75 @@
+{
+  "id": "/",
+  "name": "Eco Leaf Phnom Penh",
+  "short_name": "Eco Leaf",
+  "description": "Explore Eco Leaf, a refined master-planned community in Phnom Penh featuring luxury villas, tower residences, lifestyle amenities, investment insights, and private inquiry access.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "theme_color": "#226142",
+  "background_color": "#ffffff",
+  "categories": ["business", "finance", "lifestyle", "navigation", "real-estate"],
+  "icons": [
+    {
+      "src": "/favicon_io/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon_io/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon_io/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon_io/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon_io/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon_io/favicon.ico",
+      "sizes": "16x16 32x32 48x48",
+      "type": "image/x-icon"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Residences",
+      "short_name": "Homes",
+      "description": "Browse Eco Leaf villas and tower residences.",
+      "url": "/#residences"
+    },
+    {
+      "name": "Amenities",
+      "short_name": "Amenities",
+      "description": "Explore lifestyle, wellness, and leisure facilities.",
+      "url": "/#amenities"
+    },
+    {
+      "name": "Investor Update",
+      "short_name": "Investor",
+      "description": "View the latest Eco Leaf investment positioning and 2026 market story.",
+      "url": "/investor-update"
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Send a private inquiry or schedule a site visit.",
+      "url": "/#contact"
+    }
+  ],
+  "prefer_related_applications": false
+}

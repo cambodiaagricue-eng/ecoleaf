@@ -5,9 +5,25 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Eco Leaf",
+  metadataBase: new URL("https://www.bygcam.com"),
+  title: {
+    default: "Eco Leaf",
+    template: "%s | Eco Leaf",
+  },
+  applicationName: "Eco Leaf",
   description:
     "Eco Leaf is a premier master-planned community in Phnom Penh featuring luxury villas, towers, and world-class amenities.",
+  keywords: [
+    "Eco Leaf",
+    "Phnom Penh real estate",
+    "Cambodia property",
+    "luxury villas Phnom Penh",
+    "Phnom Penh tower residences",
+    "master-planned community Cambodia",
+    "Cambodia property investment",
+    "Hun Sen Boulevard real estate",
+  ],
+  manifest: "/favicon_io/site.webmanifest",
 };
 
 export default function RootLayout({
