@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { getServerSession } from "next-auth";
+import InvestorAuthGate from "@/components/InvestorAuthGate";
 import InvestorUpdateView from "@/components/InvestorUpdateView";
+import { authOptions } from "@/lib/next-auth";
 
 export const metadata: Metadata = {
   title: "2026 Investor Update | Eco Leaf",
@@ -61,9 +64,16 @@ const dubaiComparison = [
   },
 ];
 
-export default function InvestorUpdatePage() {
+export default async function InvestorUpdatePage() {
+  const session = await getServerSession(authOptions);
+
+  if (!session?.user) {
+    return <InvestorAuthGate />;
+  }
+
   return (
     <InvestorUpdateView
+      investorName={session.user.name || "Investor"}
       highlights={highlights}
       taxItems={taxItems}
       dubaiComparison={dubaiComparison}

@@ -3,6 +3,7 @@
 import BackToAmenitiesButton from "@/components/BackToAmenitiesButton";
 import InvestorLeadForm from "@/components/InvestorLeadForm";
 import { useLanguage } from "@/components/LanguageProvider";
+import { signOut } from "next-auth/react";
 
 type CopyItem = {
   title: string;
@@ -10,10 +11,12 @@ type CopyItem = {
 };
 
 export default function InvestorUpdateView({
+  investorName,
   highlights,
   taxItems,
   dubaiComparison,
 }: {
+  investorName: string;
   highlights: CopyItem[];
   taxItems: CopyItem[];
   dubaiComparison: CopyItem[];
@@ -33,6 +36,16 @@ export default function InvestorUpdateView({
             <p className="inline-flex rounded-full border border-gold/20 bg-gold/10 px-4 py-1.5 font-body text-[0.62rem] uppercase tracking-[0.32em] text-[#e78200]">
               {t("2026 Investor Update")}
             </p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3 font-body text-xs uppercase tracking-[0.18em] text-muted-foreground">
+              <span>{t("Verified Investor")}: {investorName}</span>
+              <button
+                type="button"
+                onClick={() => signOut({ callbackUrl: "/investor-update" })}
+                className="rounded-full border border-border bg-white/90 px-4 py-2 text-foreground transition hover:border-gold hover:text-gold"
+              >
+                {t("Logout")}
+              </button>
+            </div>
             <h1 className="mt-6 font-display text-4xl leading-tight text-foreground md:text-6xl">
               {t("The Ultimate Destination for Foreign Capital")}
             </h1>
