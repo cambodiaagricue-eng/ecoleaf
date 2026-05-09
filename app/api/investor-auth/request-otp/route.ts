@@ -15,12 +15,13 @@ export async function POST(request: Request) {
       telegramNumber?: string;
       purpose?: OtpPurpose;
     };
+
     const telegramNumber = normalizeTelegramNumber(body.telegramNumber || "");
-    const purpose = body.purpose === "reset" ? "reset" : "register";
+    const purpose: OtpPurpose = body.purpose === "reset" ? "reset" : "register";
 
     if (!isValidTelegramNumber(telegramNumber)) {
       return NextResponse.json(
-        { error: "Enter the phone number in international format, for example +85512345678." },
+        { error: "Enter the phone number in international format, e.g. +85512345678." },
         { status: 400 },
       );
     }
@@ -29,19 +30,27 @@ export async function POST(request: Request) {
 
     const existingUser = await InvestorUser.findOne({ telegramNumber });
 
-    if (purpose === "reset" && !existingUser?.registrationComplete) {
-      return NextResponse.json(
-        { error: "No completed investor account was found for this phone number." },
-        { status: 404 },
-      );
+    if (purpose === "reset") {
+      // Must have a fully registered account to reset password
+      if (!existingUser || !existingUser.registrationComplete) {
+        return NextResponse.json(
+          { error: "No completed investor account found for this phone number. Please register first." },
+          { status: 404 },
+        );
+      }
+    } else {
+      // Register: create a stub user document if none exists yet
+      if (!existingUser) {
+        await InvestorUser.create({ telegramNumber });
+      }
+      // If user already has a complete registration, the verify-otp step will
+      // detect this and redirect them to login instead.
     }
 
-    if (purpose === "register" && !existingUser) {
-      await InvestorUser.create({ telegramNumber });
-    }
-
+    // Send OTP via Telegram Gateway
     const requestId = await sendTelegramGatewayVerification(telegramNumber);
 
+    // Store the verification record (10-minute TTL)
     await InvestorGatewayVerification.create({
       telegramNumber,
       requestId,
@@ -51,9 +60,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("Failed to request investor Gateway verification", error);
+    console.error("Failed to request investor Gateway OTP", error);
     return NextResponse.json(
-      { error: "Unable to send the Telegram verification code right now." },
+      { error: "Unable to send the Telegram verification code right now. Please try again." },
       { status: 500 },
     );
   }

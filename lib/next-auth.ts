@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import type { AuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { connectToDatabase } from "@/lib/mongoose";
+import { normalizeTelegramNumber } from "@/lib/investor-auth";
 import { InvestorUser } from "@/models/InvestorUser";
 
 export const authOptions: AuthOptions = {
@@ -10,7 +11,7 @@ export const authOptions: AuthOptions = {
   },
   secret: process.env.NEXTAUTH_SECRET || process.env.ADMIN_SESSION_SECRET,
   pages: {
-    signIn: "/investor-update",
+    signIn: "/investor-login",
   },
   providers: [
     CredentialsProvider({
@@ -20,8 +21,10 @@ export const authOptions: AuthOptions = {
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        const telegramNumber = credentials?.telegramNumber?.trim() || "";
-        const password = credentials?.password || "";
+        const telegramNumber = normalizeTelegramNumber(
+          credentials?.telegramNumber ?? "",
+        );
+        const password = credentials?.password ?? "";
 
         if (!telegramNumber || !password) {
           return null;
@@ -31,12 +34,22 @@ export const authOptions: AuthOptions = {
 
         const user = await InvestorUser.findOne({ telegramNumber });
 
+        // Account must exist and be fully registered
+        if (!user || !user.registrationComplete || !user.isPhoneVerified) {
+          return null;
+        }
+
+        // passwordHash must be a non-empty bcrypt hash (starts with "$2")
+        // An empty string "" or any non-bcrypt value means the hash was never
+        // properly written — reject immediately so the error is explicit.
         if (
-          !user ||
-          !user.registrationComplete ||
-          !user.isPhoneVerified ||
-          !user.passwordHash
+          !user.passwordHash ||
+          typeof user.passwordHash !== "string" ||
+          !user.passwordHash.startsWith("$2")
         ) {
+          console.error(
+            `[auth] User ${telegramNumber} has no valid passwordHash — registration may be incomplete`,
+          );
           return null;
         }
 
@@ -46,8 +59,12 @@ export const authOptions: AuthOptions = {
           return null;
         }
 
-        user.lastLoginAt = new Date();
-        await user.save();
+        // Update lastLoginAt without awaiting to keep login fast
+        InvestorUser.findByIdAndUpdate(user._id, {
+          $set: { lastLoginAt: new Date() },
+        })
+          .exec()
+          .catch((err: unknown) => console.error("[auth] lastLoginAt update failed", err));
 
         return {
           id: user._id.toString(),
@@ -62,9 +79,10 @@ export const authOptions: AuthOptions = {
     async jwt({ token, user }) {
       if (user) {
         token.id = user.id;
-        token.telegramNumber = (user as { telegramNumber?: string }).telegramNumber;
+        token.telegramNumber = (
+          user as { telegramNumber?: string }
+        ).telegramNumber;
       }
-
       return token;
     },
     async session({ session, token }) {
@@ -72,7 +90,6 @@ export const authOptions: AuthOptions = {
         session.user.id = token.id as string;
         session.user.telegramNumber = token.telegramNumber as string;
       }
-
       return session;
     },
   },

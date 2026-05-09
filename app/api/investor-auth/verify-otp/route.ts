@@ -16,19 +16,28 @@ export async function POST(request: Request) {
       otp?: string;
       purpose?: OtpPurpose;
     };
+
     const telegramNumber = normalizeTelegramNumber(body.telegramNumber || "");
     const otp = body.otp?.trim() || "";
-    const purpose = body.purpose === "reset" ? "reset" : "register";
+    const purpose: OtpPurpose = body.purpose === "reset" ? "reset" : "register";
 
-    if (!isValidTelegramNumber(telegramNumber) || !/^\d{4,8}$/.test(otp)) {
+    if (!isValidTelegramNumber(telegramNumber)) {
       return NextResponse.json(
-        { error: "Enter a valid phone number and verification code." },
+        { error: "Enter the phone number in international format, e.g. +85512345678." },
+        { status: 400 },
+      );
+    }
+
+    if (!/^\d{4,8}$/.test(otp)) {
+      return NextResponse.json(
+        { error: "Enter the verification code sent to your Telegram." },
         { status: 400 },
       );
     }
 
     await connectToDatabase();
 
+    // Find the most recent unexpired, unverified record for this number + purpose
     const verification = await InvestorGatewayVerification.findOne({
       telegramNumber,
       purpose,
@@ -38,49 +47,82 @@ export async function POST(request: Request) {
 
     if (!verification) {
       return NextResponse.json(
-        { error: "The verification code has expired. Please request a new code." },
+        { error: "Verification code has expired or was not found. Please request a new code." },
         { status: 400 },
       );
     }
 
+    // Check the code with Telegram Gateway
     const result = await checkTelegramGatewayVerification(
       verification.requestId,
       otp,
     );
 
+    // Always persist the raw status so we can debug failed attempts
     verification.rawStatus = result.rawStatus;
 
     if (!result.ok) {
       await verification.save();
       return NextResponse.json(
-        { error: "The verification code is not correct." },
+        { error: "That code is incorrect. Please check your Telegram and try again." },
         { status: 400 },
       );
     }
 
+    // Mark verified
     verification.verifiedAt = new Date();
     await verification.save();
 
+    if (purpose === "register") {
+      // For registration: mark phone as verified. Use findOneAndUpdate with
+      // upsert=true so a doc is created if somehow missing (edge case).
+      const user = await InvestorUser.findOneAndUpdate(
+        { telegramNumber },
+        { $set: { isPhoneVerified: true } },
+        { new: true, upsert: true },
+      );
+
+      return NextResponse.json({
+        ok: true,
+        registrationComplete: Boolean(user?.registrationComplete),
+        phoneVerified: true,
+      });
+    }
+
+    // For password reset: the user MUST already exist and be complete.
+    // Open a 15-minute reset window by setting resetPasswordAllowedUntil.
+    // Use $set explicitly so Mongoose tracks the change even if the field
+    // previously held a stale/null value.
+    const resetWindowMs = 15 * 60 * 1000; // 15 minutes
+    const resetWindowExpiry = new Date(Date.now() + resetWindowMs);
+
     const user = await InvestorUser.findOneAndUpdate(
-      { telegramNumber },
-      purpose === "reset"
-        ? {
-            isPhoneVerified: true,
-            resetPasswordAllowedUntil: new Date(Date.now() + 10 * 60 * 1000),
-          }
-        : { isPhoneVerified: true },
-      { new: true, upsert: purpose === "register" },
+      { telegramNumber, registrationComplete: true },
+      {
+        $set: {
+          isPhoneVerified: true,
+          resetPasswordAllowedUntil: resetWindowExpiry,
+        },
+      },
+      { new: true },
     );
+
+    if (!user) {
+      return NextResponse.json(
+        { error: "No completed investor account found for this phone number." },
+        { status: 404 },
+      );
+    }
 
     return NextResponse.json({
       ok: true,
-      registrationComplete: Boolean(user?.registrationComplete),
-      phoneVerified: Boolean(user?.isPhoneVerified),
+      registrationComplete: true,
+      phoneVerified: true,
     });
   } catch (error) {
-    console.error("Failed to verify investor Gateway code", error);
+    console.error("Failed to verify investor Gateway OTP", error);
     return NextResponse.json(
-      { error: "Unable to verify this Telegram code right now." },
+      { error: "Unable to verify this code right now. Please try again." },
       { status: 500 },
     );
   }
