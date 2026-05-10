@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import InvestorUpdateView from "@/components/InvestorUpdateView";
+import { getServerSession } from "next-auth";
+import { authOptions } from "@/lib/next-auth";
+import OverviewPage from "@/components/investor/OverviewPage";
 
 export const metadata: Metadata = {
-  title: "2026 Investor Update | Eco Leaf",
+  title: "Overview | Investor Portal",
   description:
     "A refined overview of Cambodia's 2026 investor case, ownership access, tax advantages, and the Eco Leaf positioning story.",
 };
@@ -21,7 +23,7 @@ const highlights = [
   {
     title: "Unrestricted Capital Flow",
     description:
-      "Cambodia allows funds, profits, and dividends to move in and out of the country with fewer capital-control barriers than many neighboring markets.",
+      "Cambodia allows funds, profits, and dividends to move in and out of the country with fewer capital-control barriers than many neighbouring markets.",
   },
 ];
 
@@ -61,9 +63,16 @@ const dubaiComparison = [
   },
 ];
 
-export default function InvestorUpdatePage() {
+export default async function InvestorOverviewPage() {
+  // Session is guaranteed by layout — we just need the name for the hero
+  const session = await getServerSession(authOptions);
+  const investorName = session?.user?.name || "Investor";
+
   return (
-    <InvestorUpdateView
+    <OverviewPage
+      investorName={investorName}
+      paidTotal={0}
+      pendingTotal={0}
       highlights={highlights}
       taxItems={taxItems}
       dubaiComparison={dubaiComparison}
