@@ -80,10 +80,6 @@ export async function POST(_request: Request, context: RouteContext) {
       payment.activeLock = undefined;
       payment.referenceNo = status.referenceNo || "";
       payment.paidAt = new Date();
-    } else if (status.billStatusCode === "04") {
-      payment.status = "cancelled";
-      payment.activeLock = undefined;
-      payment.cancelledAt = new Date();
     }
 
     await payment.save();
