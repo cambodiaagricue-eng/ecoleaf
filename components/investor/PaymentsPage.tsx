@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "@/components/LanguageProvider";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -188,6 +189,7 @@ function Pagination({ page, pageCount, onPage }: { page: number; pageCount: numb
 
 export default function PaymentsPage() {
   const { t } = useLanguage();
+  const router = useRouter();
 
   // Payment list state
   const [payments, setPayments]   = useState<Payment[]>([]);
@@ -254,12 +256,12 @@ export default function PaymentsPage() {
         return;
       }
       setPayments((prev) => [data.payment as Payment, ...prev.filter((p) => p.id !== data.payment?.id)]);
-      setActionMsg(data.duplicate ? (data.message ?? "Existing payment loaded.") : "Payment link created and opened in a new tab.");
-      if (data.payment.paymentUrl) window.open(data.payment.paymentUrl, "_blank", "noopener,noreferrer");
+      setActionMsg(data.duplicate ? (data.message ?? "Existing payment loaded.") : "Payment link created.");
       // Reset form to step 1 for next investment
       setStep(1);
       setPrefs({ propertyType: "", unit: "", goal: "", timeline: "", notes: "" });
       setAmount("25000");
+      router.push(`/investor-update/payments/${data.payment.id}`);
     } catch { setError("Unable to create payment."); }
     finally  { setStarting(false); setConfirmOpen(false); }
   };
@@ -736,7 +738,7 @@ export default function PaymentsPage() {
               {formatCurrency(Number(amount) || 0)}
             </h2>
             <p className="mt-3 font-body text-sm leading-7 text-muted-foreground">
-              {t("A PPCBank KHQR payment link will be created and opened in a new tab.")}
+              {t("A PPCBank KHQR payment link will be created. You can open it manually on the next screen while we verify it automatically.")}
             </p>
 
             {/* Summary */}
